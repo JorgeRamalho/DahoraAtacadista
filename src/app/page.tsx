@@ -4,7 +4,7 @@ import { HomeAppDownload } from "@/components/home/HomeAppDownload";
 import { HomeBenefits } from "@/components/home/HomeBenefits";
 import { HomeCardSpotlight } from "@/components/home/HomeCardSpotlight";
 import { HomeJourney } from "@/components/home/HomeJourney";
-import { HomeHero } from "@/components/home/HomeHero";
+import { HomeStory } from "@/components/home/HomeStory";
 import { HomeFaq } from "@/components/home/HomeFaq";
 import { HomeCadastro } from "@/components/home/HomeCadastro";
 import { brand } from "@/lib/brand";
@@ -21,11 +21,11 @@ export default function HomePage() {
     <>
       <HomeCarousel />
       <HomeClubStatusBar />
-      <HomeAppDownload />
+      <HomeStory />
       <HomeBenefits />
       <HomeCardSpotlight />
       <HomeJourney />
-      <HomeHero />
+      <HomeAppDownload />
       <HomeFaq />
       <HomeCadastro />
     </>

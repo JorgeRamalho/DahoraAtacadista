@@ -30,8 +30,8 @@ async function main() {
     console.error("✗ PostgreSQL DOWN");
     console.error(`  ${error instanceof Error ? error.message : error}`);
     console.error("");
-    console.error("  Suba o banco com: npm run db:embed");
-    console.error("  (Docker: npm run db:up — se instalado)");
+    console.error("  Corrija com: npm run db:fix");
+    console.error("  (ou npm run db:embed + npm run db:ready)");
     process.exit(1);
   } finally {
     await prisma.$disconnect();

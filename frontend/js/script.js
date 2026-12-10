@@ -33,12 +33,142 @@ const API_AVAILABLE = API_BASE !== null;
 const STATIC_APP_PATHS = {
   "/area-cliente": "area-cliente.html",
   "/cadastro": "index.html#cadastro",
+  "/#cadastro": "index.html#cadastro",
+  "/#historia": "index.html#historia",
+  "/#beneficios": "index.html#beneficios",
+  "/#app-download": "index.html#app-download",
+  "/#faq": "index.html#faq",
   "/faq": "index.html#faq",
   "/sac": "sac.html",
   "/dahora-card": "dahora-card.html",
   "/dahora-club": "dahora-club.html",
   "/tire-sua-duvida": "tire-sua-duvida.html",
 };
+
+function isIndexPage() {
+  const path = window.location.pathname.replace(/\\/g, "/");
+  return path.endsWith("/") || path.endsWith("/index.html") || path.endsWith("frontend/index.html");
+}
+
+/** Converte href do Next (navigation.ts) para URL no site estático. */
+function staticNavHref(href) {
+  if (!href) return href;
+  if (href.startsWith("http://") || href.startsWith("https://")) return href;
+
+  const hashIndex = href.indexOf("#");
+  const pathPart = hashIndex >= 0 ? href.slice(0, hashIndex) : href;
+  const hashPart = hashIndex >= 0 ? href.slice(hashIndex) : "";
+
+  if (STATIC_APP_PATHS[href]) return STATIC_APP_PATHS[href];
+
+  if ((pathPart === "/" || pathPart === "") && hashPart) {
+    return isIndexPage() ? hashPart : `index.html${hashPart}`;
+  }
+
+  if (STATIC_APP_PATHS[pathPart]) {
+    const mapped = STATIC_APP_PATHS[pathPart];
+    if (hashPart && !mapped.includes("#")) return `${mapped}${hashPart}`;
+    return mapped;
+  }
+
+  if (pathPart.startsWith("/")) {
+    const file = `${pathPart.replace(/^\//, "")}.html`;
+    return `${file}${hashPart}`;
+  }
+
+  return href;
+}
+
+function resolveNavHref(href) {
+  if (API_AVAILABLE) return appUrl(href);
+  return staticNavHref(href);
+}
+
+function createNavLink(href, label, className) {
+  const a = document.createElement("a");
+  a.href = resolveNavHref(href);
+  a.textContent = label;
+  if (className) a.className = className;
+  return a;
+}
+
+function initSyncedNav() {
+  const navConfig = window.DAHORA_NAV;
+  if (!navConfig) return;
+
+  const desktop = document.querySelector("[data-nav-desktop]");
+  if (desktop) {
+    desktop.textContent = "";
+    navConfig.primaryNav.forEach((item) => {
+      desktop.appendChild(createNavLink(item.href, item.label));
+    });
+  }
+
+  const mobileRoot = document.querySelector("[data-nav-mobile-root]");
+  if (mobileRoot) {
+    mobileRoot.textContent = "";
+
+    const exploreTitle = document.createElement("p");
+    exploreTitle.className = "nav-mobile-group-title";
+    exploreTitle.textContent = "Explorar";
+    mobileRoot.appendChild(exploreTitle);
+
+    navConfig.primaryNav.forEach((item) => {
+      const label = item.shortLabel || item.label;
+      mobileRoot.appendChild(createNavLink(item.href, label));
+    });
+
+    if (navConfig.supportNav?.length) {
+      const supportTitle = document.createElement("p");
+      supportTitle.className = "nav-mobile-group-title";
+      supportTitle.textContent = "Atendimento";
+      mobileRoot.appendChild(supportTitle);
+      navConfig.supportNav.forEach((item) => {
+        mobileRoot.appendChild(createNavLink(item.href, item.label));
+      });
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "mobile-actions";
+    actions.appendChild(
+      createNavLink(
+        navConfig.headerActions.cadastro.href,
+        navConfig.headerActions.cadastro.label,
+        "btn btn-secondary"
+      )
+    );
+    actions.appendChild(
+      createNavLink(
+        navConfig.headerActions.areaCliente.href,
+        navConfig.headerActions.areaCliente.label,
+        "btn btn-primary"
+      )
+    );
+    mobileRoot.appendChild(actions);
+  }
+
+  const headerActionsEl = document.querySelector("[data-nav-header-actions]");
+  if (headerActionsEl) {
+    headerActionsEl.querySelectorAll("[data-nav-action]").forEach((el) => {
+      const key = el.getAttribute("data-nav-action");
+      const action = navConfig.headerActions[key];
+      if (action) {
+        el.setAttribute("href", resolveNavHref(action.href));
+        el.textContent = action.label;
+      }
+    });
+  }
+
+  const footerList = document.querySelector("[data-nav-footer]");
+  if (footerList) {
+    footerList.textContent = "";
+    navConfig.footerNav.forEach((item) => {
+      const li = document.createElement("li");
+      li.appendChild(createNavLink(item.href, item.label));
+      footerList.appendChild(li);
+    });
+  }
+}
 
 /** URL do app Next (com API) ou equivalente .html no site estático. */
 function appUrl(path) {
@@ -1149,6 +1279,7 @@ document.addEventListener("DOMContentLoaded", () => {
   } else {
     window.setTimeout(runPwa, 400);
   }
+  initSyncedNav();
   initAppShell();
   initAppLinks();
   initMenu();

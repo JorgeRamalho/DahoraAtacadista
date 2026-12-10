@@ -87,9 +87,17 @@ export function ClienteDashboard({
   }
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST", credentials: "include" });
-    router.push("/area-cliente");
-    router.refresh();
+    try {
+      await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      });
+    } finally {
+      router.push("/area-cliente");
+      router.refresh();
+    }
   }
 
   async function copyCard() {

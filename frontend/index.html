@@ -36,17 +36,11 @@
             </span>
           </a>
 
-          <nav class="nav-desktop" aria-label="Principal">
-            <a href="#app-download" data-install-app>Baixar app</a>
-            <a href="index.html" aria-current="page">Nossa História</a>
-            <a href="#faq">FAQ</a>
-            <a href="dahora-card.html">Dahora Card</a>
-            <a href="dahora-club.html">Dahora Club</a>
-          </nav>
+          <nav class="nav-desktop" aria-label="Principal" data-nav-desktop></nav>
 
-          <div class="header-actions">
-            <a class="btn btn-secondary" href="#cadastro">Cadastrar</a>
-            <a class="btn btn-primary" href="area-cliente.html">Área do Cliente</a>
+          <div class="header-actions" data-nav-header-actions>
+            <a class="btn btn-secondary" data-nav-action="cadastro">Cadastrar</a>
+            <a class="btn btn-primary" data-nav-action="areaCliente">Área do Cliente</a>
           </div>
 
           <button
@@ -62,17 +56,7 @@
         </div>
 
         <div class="nav-mobile" id="menu-mobile" data-menu-panel>
-          <div class="container">
-            <a href="#app-download" data-install-app>Baixar app</a>
-            <a href="index.html" aria-current="page">Nossa História</a>
-            <a href="#faq">FAQ</a>
-            <a href="dahora-card.html">Dahora Card</a>
-            <a href="dahora-club.html">Dahora Club</a>
-            <div class="mobile-actions">
-              <a class="btn btn-secondary" href="#cadastro">Cadastrar</a>
-              <a class="btn btn-primary" href="area-cliente.html">Área do Cliente</a>
-            </div>
-          </div>
+          <div class="container" data-nav-mobile-root></div>
         </div>
       </header>
 
@@ -221,7 +205,7 @@
           </div>
         </section>
 
-        <section class="section section-white" aria-label="Por que Dahora">
+        <section class="section section-white" id="beneficios" aria-label="Por que Dahora">
           <div class="container">
             <p class="eyebrow">Por que Dahora</p>
             <h2>Uma experiência pensada para quem compra com estratégia</h2>
@@ -316,7 +300,7 @@
           </div>
         </section>
 
-        <section class="hero">
+        <section class="hero" id="historia">
           <div class="hero-bg" role="img" aria-label="Corredor de supermercado"></div>
           <div class="container hero-content">
             <p class="eyebrow">Rede de supermercados &amp; atacado</p>
@@ -568,15 +552,7 @@
           </div>
           <div>
             <h2>Navegação</h2>
-            <ul>
-              <li><a href="index.html">Início</a></li>
-              <li><a href="dahora-card.html">Dahora Card</a></li>
-              <li><a href="dahora-club.html">Dahora Club</a></li>
-              <li><a href="#faq">FAQ</a></li>
-              <li><a href="sac.html">SAC 24h</a></li>
-              <li><a href="privacidade.html">Privacidade</a></li>
-              <li><a href="cookies.html">Cookies</a></li>
-            </ul>
+            <ul data-nav-footer></ul>
           </div>
           <div>
             <h2>Dahora Card</h2>
@@ -617,6 +593,7 @@
       <span class="back-to-top__label">Topo</span>
     </button>
 
+    <script src="js/navigation.generated.js?v=2026-12-10T14%3A02%3A45.438Z"></script>
     <script src="js/script.js?v=pwa-5510-1"></script>
   </body>
 </html>

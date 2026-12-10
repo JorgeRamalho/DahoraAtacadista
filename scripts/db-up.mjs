@@ -8,12 +8,15 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { provisionWindowsDahora } from "./provision-windows-pg.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const envPath = path.join(root, ".env");
 const WINDOWS_URL =
-  "postgresql://dahora:dahora_dev@127.0.0.1:5432/dahora?schema=public";
+  "postgresql://dahora:dahora_dev@127.0.0.1:5432/dahora?schema=public&connect_timeout=5";
+const EMBED_URL =
+  "postgresql://dahora:dahora_dev@127.0.0.1:5433/dahora?schema=public&connect_timeout=5";
 
 function run(cmd, args, opts = {}) {
   return spawnSync(cmd, args, {
@@ -36,7 +39,21 @@ function setDatabaseUrl(url) {
     env = `DATABASE_URL="${url}"\n${env}`;
   }
   fs.writeFileSync(envPath, env);
-  console.log("→ .env atualizado para PostgreSQL na porta 5432");
+  const port = url.includes(":5433") ? "5433" : "5432";
+  console.log(`→ .env atualizado (PostgreSQL porta ${port})`);
+}
+
+function verifyUrl(url) {
+  const check = spawnSync(
+    process.execPath,
+    [path.join(__dirname, "verify-database-url.mjs")],
+    {
+      env: { ...process.env, DATABASE_URL: url },
+      encoding: "utf8",
+      windowsHide: true,
+    }
+  );
+  return check.status === 0;
 }
 
 function dockerAvailable() {
@@ -82,7 +99,18 @@ function ensureWindowsPostgres() {
     return false;
   }
 
+  console.log("→ Provisionando usuário/banco dahora no PostgreSQL Windows…");
+  if (!provisionWindowsDahora()) {
+    console.error("✗ Falha ao provisionar role/database dahora na porta 5432");
+    return false;
+  }
+
   setDatabaseUrl(WINDOWS_URL);
+  if (!verifyUrl(WINDOWS_URL)) {
+    console.error("✗ DATABASE_URL da porta 5432 não responde após provisionar");
+    return false;
+  }
+
   console.log("");
   console.log("✓ PostgreSQL Windows pronto (porta 5432)");
   console.log("  Em seguida: npm run db:ready && npm run dev:lan");
@@ -102,6 +130,13 @@ if (dockerAvailable()) {
 
 console.log("→ Docker indisponível; tentando PostgreSQL do Windows…");
 if (ensureWindowsPostgres()) {
+  process.exit(0);
+}
+
+if (verifyUrl(EMBED_URL)) {
+  setDatabaseUrl(EMBED_URL);
+  console.log("✓ PostgreSQL embutido já está ativo (porta 5433)");
+  console.log("  Em seguida: npm run db:ready && npm run dev:lan");
   process.exit(0);
 }
 

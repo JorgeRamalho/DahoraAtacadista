@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { brand } from "@/lib/brand";
 
 const slides = [
   {
@@ -68,6 +70,7 @@ export function HomeCarousel() {
   return (
     <section
       className="relative overflow-hidden bg-dahora-ink"
+      id="inicio"
       aria-roledescription="carousel"
       aria-label="Imagens das lojas Dahora"
       onMouseEnter={() => setPaused(true)}
@@ -90,6 +93,33 @@ export function HomeCarousel() {
         touchStartX.current = null;
       }}
     >
+      <div className="pointer-events-none absolute inset-0 z-[8] flex flex-col justify-end">
+        <div className="container-page pb-24 pt-16 md:pb-28 md:pt-20">
+          <div className="pointer-events-auto max-w-2xl animate-rise">
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-dahora-mint">
+              Rede de supermercados &amp; atacado
+            </p>
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
+              {brand.name}
+            </h1>
+            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/88 md:text-lg">
+              {brand.slogan}
+            </p>
+            <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:flex-row">
+              <Link href="/#cadastro" className="btn-primary btn-stack-mobile sm:w-auto">
+                Solicitar Dahora Card
+              </Link>
+              <Link
+                href="/area-cliente"
+                className="btn-stack-mobile inline-flex min-h-11 items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 sm:w-auto"
+              >
+                Área do Cliente
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div className="relative h-[var(--carousel-height)] w-full">
         {slides.map((slide, i) => (
           <figure

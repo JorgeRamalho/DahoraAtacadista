@@ -10,10 +10,10 @@ export const brand = {
   hours: "Atendimento 24 horas · todos os dias",
 } as const;
 
-/** Navegação alinhada ao frontend/index.html */
+/** @deprecated Prefer `footerNav` em `@/lib/navigation` */
 export const navLinks = [
-  { href: "/", label: "Nossa História" },
-  { href: "/#app-download", label: "Dahora Atacadista" },
+  { href: "/#historia", label: "Nossa História" },
+  { href: "/#app-download", label: "Baixar app" },
   { href: "/#faq", label: "FAQ" },
   { href: "/dahora-card", label: "Dahora Card" },
   { href: "/dahora-club", label: "Dahora Club" },

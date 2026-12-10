@@ -527,6 +527,16 @@ html.a11y-contrast button:focus-visible {
   display: block;
 }
 
+.nav-mobile-group-title {
+  margin: 0.85rem 0 0.25rem;
+  padding: 0 0.15rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dahora-slate);
+}
+
 .nav-mobile a {
   display: block;
   padding: 0.9rem 0.85rem;

@@ -23,7 +23,7 @@ const benefits = [
 
 export function HomeBenefits() {
   return (
-    <section className="section-pad bg-white" aria-label="Por que Dahora">
+    <section id="beneficios" className="section-pad bg-white" aria-label="Por que Dahora">
       <div className="container-page">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-dahora-forest">

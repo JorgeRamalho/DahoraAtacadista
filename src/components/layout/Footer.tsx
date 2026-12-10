@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
-import { brand, navLinks } from "@/lib/brand";
+import { brand } from "@/lib/brand";
+import { footerNav } from "@/lib/navigation";
 
 export function Footer() {
   return (
@@ -20,7 +21,7 @@ export function Footer() {
               Navegação
             </h2>
             <ul className="space-y-2.5">
-              {navLinks.map((link) => (
+              {footerNav.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -67,6 +68,11 @@ export function Footer() {
               <li>
                 <Link href="/sac" className="font-medium text-dahora-forest hover:underline">
                   Abrir chamado →
+                </Link>
+              </li>
+              <li>
+                <Link href="/tire-sua-duvida" className="hover:text-dahora-forest">
+                  Tire sua dúvida
                 </Link>
               </li>
             </ul>

@@ -1,6 +1,5 @@
 /** Gerado automaticamente — npm run generate:frontend-nav */
 window.DAHORA_NAV = {
-  "generatedAt": "2026-12-10T14:02:45.438Z",
   "primaryNav": [
     {
       "href": "/#historia",

@@ -771,6 +771,66 @@ html.a11y-contrast button:focus-visible {
   padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
+/* ---------- Nossa história (home) ---------- */
+.home-story__grid {
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.home-story__lead {
+  max-width: 36rem;
+  margin-top: 1.5rem;
+  line-height: 1.65;
+  color: var(--dahora-slate);
+}
+
+.home-story-panel {
+  border-radius: 1.5rem;
+  padding: 2rem;
+}
+
+.home-story-panel__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+}
+
+.home-story-panel__quote {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 1rem 0 0;
+}
+
+.home-story-highlights {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.home-story-highlights li {
+  border: 1px solid var(--dahora-line);
+  border-radius: 0.85rem;
+  background: rgba(255, 248, 242, 0.65);
+  padding: 0.85rem 1rem;
+}
+
+.home-story-highlights strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--dahora-forest);
+}
+
+.home-story-highlights span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+  color: var(--dahora-slate);
+}
+
 /* ---------- Baixe o app (QR + lojas) ---------- */
 .app-download {
   display: grid;

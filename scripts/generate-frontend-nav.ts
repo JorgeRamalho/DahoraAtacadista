@@ -58,8 +58,7 @@ const navMobile = `<div class="nav-mobile" id="menu-mobile" data-menu-panel>
         </div>`;
 
 const headerActionsHtml = `<div class="header-actions" data-nav-header-actions>
-            <a class="btn btn-secondary" data-nav-action="cadastro">Cadastrar</a>
-            <a class="btn btn-primary" data-nav-action="areaCliente">Área do Cliente</a>
+            <a class="btn btn-primary" data-nav-action="areaCliente">Entrar</a>
           </div>`;
 
 const navScriptTag = `<script src="js/navigation.generated.js?v=${contentHash}"></script>`;
@@ -90,6 +89,15 @@ function patchHtml(filePath: string) {
   if (!html.includes("data-nav-header-actions")) {
     const replaced = html.replace(
       /<div class="header-actions">[\s\S]*?<\/div>/,
+      headerActionsHtml
+    );
+    if (replaced !== html) {
+      html = replaced;
+      changed = true;
+    }
+  } else {
+    const replaced = html.replace(
+      /<div class="header-actions" data-nav-header-actions>[\s\S]*?<\/div>/,
       headerActionsHtml
     );
     if (replaced !== html) {

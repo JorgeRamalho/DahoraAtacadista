@@ -132,13 +132,6 @@ function initSyncedNav() {
     actions.className = "mobile-actions";
     actions.appendChild(
       createNavLink(
-        navConfig.headerActions.cadastro.href,
-        navConfig.headerActions.cadastro.label,
-        "btn btn-secondary"
-      )
-    );
-    actions.appendChild(
-      createNavLink(
         navConfig.headerActions.areaCliente.href,
         navConfig.headerActions.areaCliente.label,
         "btn btn-primary"

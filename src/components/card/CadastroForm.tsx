@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import {
+  HERO_CADASTRO_DRAFT_EVENT,
+  readHeroCadastroDraft,
+  type HeroCadastroDraft,
+} from "@/lib/cadastro-draft";
 import {
   formatCep,
   formatCpf,
@@ -94,6 +99,26 @@ export function CadastroForm() {
     nome: string;
   } | null>(null);
   const [apiError, setApiError] = useState("");
+
+  useEffect(() => {
+    function applyDraft(draft: HeroCadastroDraft | null) {
+      if (!draft) return;
+      setForm((prev) => ({
+        ...prev,
+        nomeCompleto: draft.nomeCompleto || prev.nomeCompleto,
+        telefone: draft.telefone || prev.telefone,
+        email: draft.email || prev.email,
+      }));
+    }
+
+    function onHeroDraft() {
+      applyDraft(readHeroCadastroDraft());
+    }
+
+    onHeroDraft();
+    window.addEventListener(HERO_CADASTRO_DRAFT_EVENT, onHeroDraft);
+    return () => window.removeEventListener(HERO_CADASTRO_DRAFT_EVENT, onHeroDraft);
+  }, []);
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));

@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { HeroQuickCadastro } from "@/components/home/HeroQuickCadastro";
 import { brand } from "@/lib/brand";
 
 const slides = [
@@ -57,19 +57,14 @@ export function HomeCarousel() {
   useEffect(() => {
     const next = slides[(index + 1) % slides.length];
     if (!next) return;
-    const link = document.createElement("link");
-    link.rel = "preload";
-    link.as = "image";
-    link.href = next.src;
-    document.head.appendChild(link);
-    return () => {
-      link.remove();
-    };
+    const img = new Image();
+    img.decoding = "async";
+    img.src = next.src;
   }, [index]);
 
   return (
     <section
-      className="relative overflow-hidden bg-dahora-ink"
+      className="relative min-h-[var(--carousel-height)] overflow-x-hidden bg-dahora-ink"
       id="inicio"
       aria-roledescription="carousel"
       aria-label="Imagens das lojas Dahora"
@@ -93,34 +88,7 @@ export function HomeCarousel() {
         touchStartX.current = null;
       }}
     >
-      <div className="pointer-events-none absolute inset-0 z-[8] flex flex-col justify-end">
-        <div className="container-page pb-24 pt-16 md:pb-28 md:pt-20">
-          <div className="pointer-events-auto max-w-2xl animate-rise">
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-dahora-mint">
-              Rede de supermercados &amp; atacado
-            </p>
-            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight text-white md:text-6xl">
-              {brand.name}
-            </h1>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-white/88 md:text-lg">
-              {brand.slogan}
-            </p>
-            <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:flex-row">
-              <Link href="/#cadastro" className="btn-primary btn-stack-mobile sm:w-auto">
-                Solicitar Dahora Card
-              </Link>
-              <Link
-                href="/area-cliente"
-                className="btn-stack-mobile inline-flex min-h-11 items-center justify-center rounded-full border border-white/35 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-md transition hover:bg-white/20 sm:w-auto"
-              >
-                Área do Cliente
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="relative h-[var(--carousel-height)] w-full">
+      <div className="absolute inset-0 z-0 h-full min-h-[var(--carousel-height)] w-full">
         {slides.map((slide, i) => (
           <figure
             key={slide.src}
@@ -153,6 +121,29 @@ export function HomeCarousel() {
             </figcaption>
           </figure>
         ))}
+      </div>
+
+      <div className="hero-carousel-overlay pointer-events-none relative z-[8] min-h-[var(--carousel-height)]">
+        <div className="container-page flex min-h-[var(--carousel-height)] flex-col justify-end pb-24 pt-6 sm:justify-center sm:pb-20 sm:pt-8 md:justify-end md:pb-28 md:pt-10 lg:pt-12">
+          <div className="hero-carousel-overlay__panels grid grid-cols-1 items-stretch sm:grid-cols-2">
+            <div className="hero-panel-shell pointer-events-auto animate-rise">
+              <div className="hero-brand-panel">
+                <h1 className="hero-brand-panel__title font-display font-semibold tracking-tight text-white">
+                  <span className="block">{brand.name}</span>
+                  <span className="hero-brand-panel__subtitle mt-2 block font-medium uppercase tracking-[0.2em] text-white">
+                    Atacadista
+                  </span>
+                </h1>
+                <p className="hero-brand-panel__slogan mt-4 leading-relaxed text-white/95">
+                  {brand.slogan}
+                </p>
+              </div>
+            </div>
+            <div className="hero-panel-shell hero-quick-cadastro-slot pointer-events-auto animate-rise">
+              <HeroQuickCadastro />
+            </div>
+          </div>
+        </div>
       </div>
 
       <button

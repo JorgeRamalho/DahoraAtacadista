@@ -18,7 +18,7 @@ export function HomeCardSpotlight() {
                 dúvidas com a mesma conta — tudo responsivo.
               </p>
               <Link
-                href="/#cadastro"
+                href="/cadastro"
                 className="btn-primary mt-8 !bg-white !text-dahora-forest !shadow-none"
               >
                 Quero meu cartão

@@ -40,7 +40,7 @@ export function Footer() {
             </h2>
             <ul className="space-y-2.5 text-sm text-dahora-slate">
               <li>
-                <Link href="/#cadastro" className="hover:text-dahora-forest">
+                <Link href="/cadastro" className="hover:text-dahora-forest">
                   Solicitar cartão
                 </Link>
               </li>

@@ -26,12 +26,12 @@ window.DAHORA_NAV = {
   ],
   "headerActions": {
     "cadastro": {
-      "href": "/#cadastro",
+      "href": "/cadastro",
       "label": "Cadastrar"
     },
     "areaCliente": {
       "href": "/area-cliente",
-      "label": "Área do Cliente"
+      "label": "Entrar"
     }
   },
   "supportNav": [

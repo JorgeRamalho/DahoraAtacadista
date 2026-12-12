@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { headerActions, primaryNav, supportNav } from "@/lib/navigation";
-import { OpenInAppTrigger } from "@/components/pwa/OpenInAppTrigger";
 import { NavLink } from "./NavLink";
 
 type MobileNavDrawerProps = {
@@ -77,13 +76,7 @@ export function MobileNavDrawer({ open, onClose }: MobileNavDrawerProps) {
             />
           ))}
 
-          <div className="mt-4 px-3">
-            <OpenInAppTrigger size="default" className="w-full justify-center" />
-          </div>
           <div className="mt-4 flex flex-col gap-2 px-3 pb-2">
-            <Link href={headerActions.cadastro.href} className="btn-secondary w-full" onClick={onClose}>
-              {headerActions.cadastro.label}
-            </Link>
             <Link href={headerActions.areaCliente.href} className="btn-primary w-full" onClick={onClose}>
               {headerActions.areaCliente.label}
             </Link>

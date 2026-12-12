@@ -47,7 +47,7 @@ export default function DahoraCardPage() {
               passagem pelo caixa em benefício acumulado. Cadastro digital,
               aprovação ágil e experiência responsiva em qualquer tela.
             </p>
-            <Link href="/#cadastro" className="btn-primary mt-8">
+            <Link href="/cadastro" className="btn-primary mt-8">
               Solicitar agora
             </Link>
           </div>

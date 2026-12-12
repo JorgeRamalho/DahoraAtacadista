@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/brand/Logo";
-import { OpenInAppTrigger } from "@/components/pwa/OpenInAppTrigger";
 import { useHeaderScrolled } from "@/hooks/useHeaderScrolled";
 import { headerActions, primaryNav } from "@/lib/navigation";
 import { MobileNavDrawer } from "@/components/layout/navigation/MobileNavDrawer";
@@ -29,10 +28,6 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 xl:flex">
-          <OpenInAppTrigger size="compact" />
-          <Link href={headerActions.cadastro.href} className="btn-secondary !px-4 !py-2.5 text-sm">
-            {headerActions.cadastro.label}
-          </Link>
           <Link href={headerActions.areaCliente.href} className="btn-primary !px-4 !py-2.5 text-sm">
             {headerActions.areaCliente.label}
           </Link>

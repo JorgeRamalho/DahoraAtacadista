@@ -29,7 +29,7 @@ export function HomeStory() {
               <Link href="/dahora-card" className="btn-primary btn-stack-mobile sm:w-auto">
                 Conhecer o Dahora Card
               </Link>
-              <Link href="/#cadastro" className="btn-secondary btn-stack-mobile sm:w-auto">
+              <Link href="/cadastro" className="btn-secondary btn-stack-mobile sm:w-auto">
                 Solicitar meu cartão
               </Link>
             </div>

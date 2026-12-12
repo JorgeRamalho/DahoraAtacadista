@@ -28,7 +28,7 @@ export function FloatAnnounceBanner() {
           Preencha o formulário abaixo e ative seu cartão digital em minutos.
         </p>
         <div className="float-announce__actions">
-          <Link href="/#cadastro" className="float-announce__cta">
+          <Link href="/cadastro" className="float-announce__cta">
             Quero meu cartão
           </Link>
           <button

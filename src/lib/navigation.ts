@@ -15,8 +15,8 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const headerActions = {
-  cadastro: { href: "/#cadastro", label: "Cadastrar" },
-  areaCliente: { href: "/area-cliente", label: "Área do Cliente" },
+  cadastro: { href: "/cadastro", label: "Cadastrar" },
+  areaCliente: { href: "/area-cliente", label: "Entrar" },
 } as const;
 
 export const supportNav: NavItem[] = [

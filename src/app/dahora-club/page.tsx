@@ -93,7 +93,7 @@ export default function DahoraClubPage() {
               milhas e chances de ganhar prêmios e brindes.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/#cadastro" className="btn-primary">
+              <Link href="/cadastro" className="btn-primary">
                 Quero participar
               </Link>
               <Link href="/dahora-card" className="btn-secondary">

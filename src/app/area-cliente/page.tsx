@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/ui/PageHero";
-import { LoginForm } from "@/components/cliente/LoginForm";
+import { ClienteLoginExperience } from "@/components/cliente/LoginForm";
 import { ClienteDashboard } from "@/components/cliente/ClienteDashboard";
 import { getClienteLogado } from "@/lib/auth/session";
 import type { DashboardDuvida, DashboardTicket } from "@/lib/cliente/dashboard";
@@ -18,20 +17,7 @@ export default async function AreaClientePage() {
   const cliente = await getClienteLogado();
 
   if (!cliente) {
-    return (
-      <>
-        <PageHero
-          eyebrow="Acesso seguro"
-          title="Área do Cliente"
-          description="Entre com o e-mail e a senha do cadastro do Dahora Card para ver cartão, pontos e atendimentos."
-        />
-        <section className="section-pad !pt-10">
-          <div className="container-page">
-            <LoginForm />
-          </div>
-        </section>
-      </>
-    );
+    return <ClienteLoginExperience />;
   }
 
   let tickets: DashboardTicket[] = [];

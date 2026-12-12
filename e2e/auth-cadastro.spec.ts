@@ -27,7 +27,7 @@ test.describe("Cadastro e login (PostgreSQL)", () => {
     cadastro.cpfDigits = generateValidCpf();
     const primeiroNome = cadastro.nomeCompleto.split(" ")[0]!;
 
-    await page.goto("/#cadastro");
+    await page.goto("/cadastro");
     await fillCadastroForm(page, cadastro);
     await page.getByRole("button", { name: "Concluir cadastro do Dahora Card" }).click();
 

@@ -5,9 +5,7 @@ import {
   NineNineFoodMark,
   UberEatsMark,
 } from "@/components/layout/PartnerLogos";
-import { OpenInAppTrigger } from "@/components/pwa/OpenInAppTrigger";
-
-/** Barra superior com parceiros de delivery e botão do Dahora Atacadista. */
+/** Barra superior com parceiros de delivery. */
 export function AppStatusBar() {
   return (
     <div
@@ -55,11 +53,6 @@ export function AppStatusBar() {
             <UberEatsMark />
           </a>
         </div>
-
-        <OpenInAppTrigger
-          size="compact"
-          className="app-status-bar__open-app xl:hidden"
-        />
       </div>
     </div>
   );
